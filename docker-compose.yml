@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lmsdb
+      POSTGRES_USER: Jonathan
+      POSTGRES_PASSWORD: password123
+
+  web:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8002:8000"
+    depends_on:
+      - db
